@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>House Price Predictor</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+    <div class="background"></div>
+
+    <header>
+
+        <h1>🏠 AI House Price Predictor</h1>
+
+        <button id="themeToggle">🌙</button>
+
+    </header>
+
+
+    <div class="container">
+
+        <form action="/predict" method="POST" class="predict-form">
+
+            <div class="input-group">
+                <label>Median Income</label>
+                <input type="number" step="any" name="income" required>
+            </div>
+
+            <div class="input-group">
+                <label>House Age</label>
+                <input type="number" step="any" name="age" required>
+            </div>
+
+            <div class="input-group">
+                <label>Total Rooms</label>
+                <input type="number" step="any" name="rooms" required>
+            </div>
+
+            <button class="predict-btn">Predict Price</button>
+
+        </form>
+
+
+        {% if prediction_text %}
+        <div class="result">
+            Predicted Price: <b>${{ prediction_text }}</b>
+        </div>
+        {% endif %}
+
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+
+    <footer>
+        <p>
+            Developed by: <code>Harkov Corporation</code>
+        </p>
+    </footer>
+
+</body>
+
+</html>
